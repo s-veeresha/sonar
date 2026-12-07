@@ -7,7 +7,7 @@ pipeline {
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
 
         MAVEN_HOME = 'C:\\Users\\Student-A\\Downloads\\apache-maven-3.10.2-bin\\apache-maven-3.10.2'
-        PATH = "${MAVEN_HOME}\\bin;${env.PATH}"
+        PATH = "C:\\Users\\Student-A\\Downloads\\apache-maven-3.10.2-bin\\apache-maven-3.10.2\\bin;${env.PATH}"
     }
 
     stages {
@@ -19,9 +19,9 @@ pipeline {
             }
         }
 
-        stage('Check Maven') {
+        stage('Check Java and Maven') {
             steps {
-                bat 'where mvn'
+                bat 'java -version'
                 bat 'mvn -version'
             }
         }
@@ -67,6 +67,10 @@ pipeline {
 
         failure {
             echo 'Pipeline execution failed!'
+        }
+
+        always {
+            echo 'Jenkins pipeline execution completed.'
         }
     }
 }
