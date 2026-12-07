@@ -1,9 +1,13 @@
+groovy
 pipeline {
     agent any
 
     environment {
         DOCKER_IMAGE = 'veeresha22/jenkins-java-app'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
+
+        MAVEN_HOME = 'C:\\Users\\Student-A\\Downloads\\apache-maven-3.10.2-bin\\apache-maven-3.10.2'
+        PATH = "${MAVEN_HOME}\\bin;${env.PATH}"
     }
 
     stages {
@@ -12,6 +16,13 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/s-veeresha/sonar.git'
+            }
+        }
+
+        stage('Check Maven') {
+            steps {
+                bat 'where mvn'
+                bat 'mvn -version'
             }
         }
 
